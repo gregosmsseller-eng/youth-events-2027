@@ -106,7 +106,7 @@ footer{font-size:12px;color:var(--muted)}
   </div>
 
   <main id="list"></main>
-  <footer>2026/12/3 時点の予定です。変更があれば随時更新します</footer>
+  <footer>2026/12/5 時点の予定です。変更があれば随時更新します</footer>
 </div>
 
 <script>
@@ -217,9 +217,9 @@ $("q").addEventListener("input", render);
 chips(); render();
 
 // ---- 予定（claude上の編集ページから書き出したもの）----
-const DATA = [{"ages": ["大学生", "社会人"], "dl": "", "e": "2027-05-04", "memo": "", "org": "教団(ユース)", "place": "星ふる学校くまの木", "s": "2027-05-03", "title": "ユースファンキャンプ", "id": "fun-camp-2027"}, {"ages": ["大学生", "社会人"], "dl": "", "e": "2027-10-11", "memo": "", "org": "教団(ユース)", "place": "峰町キリスト教会", "s": "2027-10-10", "title": "ユースワーシップキャンプ", "id": "worship-camp-2027"}];
+const DATA = [{"ages": ["大学生", "社会人"], "dl": "", "e": "2027-05-04", "memo": "", "org": "教団(ユース)", "place": "星ふる学校くまの木", "s": "2027-05-03", "title": "ユースファンキャンプ", "id": "fun-camp-2027"}, {"ages": ["中学生", "高校生"], "dl": "", "e": "", "memo": "", "org": "教団(中高生)", "place": "峰町キリスト教会", "s": "2027-02-06", "title": "スプキャンキックオフ集会", "id": "idqbd486bjnn7x7uuiho"}, {"ages": ["大学生", "社会人"], "dl": "", "e": "2027-10-11", "memo": "", "org": "教団(ユース)", "place": "峰町キリスト教会", "s": "2027-10-10", "title": "ユースワーシップキャンプ", "id": "worship-camp-2027"}];
 EVENTS = DATA.map(x => clean(x.id, x)).filter(Boolean);
-$("status").textContent = `${EVENTS.length}件の予定（12/3更新）`;
+$("status").textContent = `${EVENTS.length}件の予定（12/5更新）`;
 render();
 </script>
 
