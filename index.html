@@ -142,7 +142,7 @@ function clean(id, x){
   if (!x || !isDate(x.s) || typeof x.title !== "string") return null;
   return {id, s:x.s, e:isDate(x.e) ? x.e : "", title:x.title, org:String(x.org || ""),
     ages:Array.isArray(x.ages) ? x.ages.filter(a => AGES.includes(a)) : [],
-    place:String(x.place || ""), dl:isDate(x.dl) ? x.dl : "", memo:String(x.memo || "")};
+    place:String(x.place || ""), lead:String(x.lead || ""), dl:isDate(x.dl) ? x.dl : "", memo:String(x.memo || "")};
 }
 
 let scope = "すべて", month = 0, ages = [];
@@ -194,7 +194,7 @@ function render(){
         <div class="title">${esc(e.title)}</div>
         <div class="tags">${e.org ? `<span class="tag">${esc(e.org)}</span>` : ""}<span class="tag tgt">${esc(ageText(e.ages))}</span>${dl}</div>
         <div><div class="agebar" title="${esc(e.ages.join("・"))}">${AGES.map(a => `<i class="${e.ages.includes(a) ? "on" : ""}"></i>`).join("")}</div><div class="agelbl">${AGES.map(a => `<span>${SHORT[a]}</span>`).join("")}</div></div>
-        ${e.place ? `<div class="meta"><span>場所：${esc(e.place)}</span></div>` : ""}
+        ${e.place || e.lead ? `<div class="meta">${e.place ? `<span>場所：${esc(e.place)}</span>` : ""}${e.lead ? `<span>責任者：${esc(e.lead)}</span>` : ""}</div>` : ""}
         ${e.memo ? `<div class="memo">${esc(e.memo)}</div>` : ""}
         ${canWrite ? `<button class="edit" type="button" data-edit="${esc(e.id)}">編集</button>` : ""}
       </div></article>`;
