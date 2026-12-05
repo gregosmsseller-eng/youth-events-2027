@@ -21,13 +21,17 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 h1{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0;text-wrap:balance}
 h1 small{display:block;font-size:13px;font-family:var(--f-body);font-weight:500;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
 .sample{display:inline-block;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-top:8px}
-.next{background:var(--accent);color:#fff;border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.next{background:var(--accent);color:#fff;border-radius:16px;padding:14px 20px;display:flex;flex-direction:column}
 :root[data-theme="dark"] .next{color:#10162a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .next{color:#10162a}}
-.next .days{font-family:var(--f-num);font-size:40px;line-height:1}
-.next .days span{font-family:var(--f-body);font-size:14px;margin-left:2px}
+.next .ni{display:flex;gap:16px;align-items:center;padding:8px 0}
+.next .ni + .ni{border-top:1px solid color-mix(in srgb, currentColor 25%, transparent)}
+.next .days{font-family:var(--f-num);font-size:26px;line-height:1;min-width:84px}
+.next .days span{font-family:var(--f-body);font-size:13px;margin-left:2px}
+.next .ni:first-child .days{font-size:40px}
 .next .t{min-width:0;flex:1}
-.next .t b{display:block;font-size:18px;font-family:var(--f-display)}
+.next .t b{display:block;font-size:15px;font-family:var(--f-display)}
+.next .ni:first-child .t b{font-size:18px}
 .next .t div{font-size:13px;opacity:.9}
 .tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);padding-block:8px;display:grid;gap:10px}
 #q{width:100%;box-sizing:border-box;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
@@ -92,7 +96,7 @@ footer{font-size:12px;color:var(--muted)}
     <h1><small>峰町キリスト教会 ユース</small>2027年 ユースイベント予定</h1>
   </header>
 
-  <section class="next" id="next" aria-label="次のイベント" hidden></section>
+  <section class="next" id="next" aria-label="直近のイベント" hidden></section>
 
   <div class="bar">
     <span class="status" id="status"></span>
@@ -148,14 +152,17 @@ function clean(id, x){
 let scope = "すべて", month = 0, ages = [];
 try { scope = localStorage.getItem("ysScope") || scope; if (scope !== "すべて" && !ORGS.includes(scope)) scope = "すべて"; ages = JSON.parse(localStorage.getItem("ysAges") || "[]"); } catch(e) {}
 
+// 上の欄：これからのイベントを近い順に3件（開催中のものも含む）
 function renderNext(){
-  const n = EVENTS.filter(e => d(e.e || e.s) >= TODAY).sort((a,b) => d(a.s)-d(b.s))[0];
+  const ns = EVENTS.filter(e => d(e.e || e.s) >= TODAY).sort((a,b) => d(a.s)-d(b.s)).slice(0, 3);
   const el = $("next");
-  if (!n) { el.hidden = true; return; }
+  if (!ns.length) { el.hidden = true; return; }
   el.hidden = false;
-  const days = Math.round((d(n.s) - TODAY) / 864e5);
-  el.innerHTML = `<div class="days">${days <= 0 ? "開催中" : days}<span>${days <= 0 ? "" : "日後"}</span></div>
-    <div class="t"><b>${esc(n.title)}</b><div>${md(n.s)}${n.e ? "〜" + md(n.e) : ""}${n.place ? "・" + esc(n.place) : ""}</div></div>`;
+  el.innerHTML = ns.map(n => {
+    const days = Math.round((d(n.s) - TODAY) / 864e5);
+    return `<div class="ni"><div class="days">${days <= 0 ? "開催中" : days}<span>${days <= 0 ? "" : "日後"}</span></div>
+      <div class="t"><b>${esc(n.title)}</b><div>${md(n.s)}${n.e ? "〜" + md(n.e) : ""}${n.place ? "・" + esc(n.place) : ""}</div></div></div>`;
+  }).join("");
 }
 
 function chips(){
